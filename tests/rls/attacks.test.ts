@@ -280,6 +280,18 @@ describe("RLS Attack Suite (TechSpec §12.1 / Tracker §4)", () => {
     expect(error?.code).toBe("42501");
   });
 
+  // A33: the subscription writer is for the webhook (service role) only
+  it("A33: a signed-in user cannot call apply_subscription_if_newer", async () => {
+    const { error } = await rafiClient.rpc("apply_subscription_if_newer", {
+      p_workspace: acmeId,
+      p_event_id: "evt_forged",
+      p_event_at: new Date().toISOString(),
+      p_data: { status: "active", plan_key: "business" },
+    });
+
+    expect(error?.code).toBe("42501");
+  });
+
   // A18: update subscriptions.status directly -> no policy -> refused
   it("A18: update subscriptions directly has no write policy", async () => {
     const { data, error } = await nadiaClient
