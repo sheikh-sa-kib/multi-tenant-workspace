@@ -478,4 +478,36 @@ describe("RLS Attack Suite (TechSpec §12.1 / Tracker §4)", () => {
 
     expect(error).not.toBeNull();
   });
+
+  // A34: audit rows carry real names, but never a caller-chosen one or an outsider's
+  it("A34: audit names are stamped by the database and stay inside the workspace", async () => {
+    const attackerId = (await attackerClient.auth.getUser()).data.user!.id;
+    const nadiaId = (await nadiaClient.auth.getUser()).data.user!.id;
+    const { data: me } = await adminClient.from("profiles").select("full_name").eq("id", attackerId).single();
+    const { data: ws, error } = await attackerClient.rpc("create_workspace", {
+      p_name: "Audit Names",
+      p_slug: `audit-names-${Date.now()}`,
+    });
+    expect(error).toBeNull();
+
+    try {
+      await attackerClient.from("audit_log").insert({
+        workspace_id: ws.id,
+        action: "member.remove",
+        target_type: "user",
+        target_id: nadiaId, // not a member here
+        metadata: { actor_name: "Forged Name" },
+      });
+      const { data: rows } = await attackerClient
+        .from("audit_log")
+        .select("action, metadata")
+        .eq("workspace_id", ws.id)
+        .order("id");
+
+      expect(rows?.[0].metadata).toMatchObject({ actor_name: me!.full_name, name: "Audit Names" });
+      expect(rows?.[1].metadata).toEqual({ actor_name: me!.full_name });
+    } finally {
+      await adminClient.from("workspaces").delete().eq("id", ws.id);
+    }
+  });
 });
