@@ -1,0 +1,12 @@
+
+docs/
+node_modules/
+.next/
+coverage/
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+# Supabase CLI local state (includes generated secrets)
+supabase/.temp/
+supabase/.branches/

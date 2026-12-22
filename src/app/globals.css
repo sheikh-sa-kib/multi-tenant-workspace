@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap');
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  /* Ground and Walls (Design §3) */
+  --color-floor: #FAFBFC;
+  --color-floor-2: #F1F3F5;
+  --color-wall: #FFFFFF;
+  --color-rule: #DFE3E8;
+  --color-rule-strong: #B3BAC2;
+
+  /* Ink */
+  --color-ink: #15181B;
+  --color-ink-2: #414B54;
+  --color-ink-3: #6E7A85;
+  --color-on-dark: #F6F8F9;
+
+  /* Dynamic Tenant Accent - set at runtime from workspace seal */
+  --tenant-hue: #2F4858;
+  --tenant-ink: #F6F8F9;
+
+  /* Status Colors */
+  --status-ok: #1B6E4A;
+  --status-warn: #8A5A00;
+  --status-stop: #A3261F;
+  --status-quiet: #6E7A85;
+
+  /* Focus and Radii */
+  --color-focus: #1B54D6;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-plate: 8px;
+}
+
+body {
+  background-color: var(--color-floor);
+  color: var(--color-ink);
+  font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Institutional Serif Font for Titles, Workspace Names, Money, and Audit Sentences */
+.font-serif-institution {
+  font-family: 'Source Serif 4', Georgia, serif;
+}
+
+/* Tabular numbers for all monetary amounts and counts */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Seal engraved plate effect */
+.seal-plate {
+  border-radius: var(--radius-plate);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 4px rgba(0, 0, 0, 0.08);
+}
