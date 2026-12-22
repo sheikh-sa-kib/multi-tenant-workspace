@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Quarters — Institutional Multi-Tenant Workspace",
+  title: "Quarters | Institutional Multi-Tenant Workspace",
   description:
     "Multi-tenant workspace platform structurally isolating company data with PostgreSQL Row-Level Security, tested RBAC, and idempotent Stripe billing.",
 };
