@@ -106,7 +106,7 @@ describe("RLS Attack Suite (TechSpec §12.1 / Tracker §4)", () => {
     expect(error?.code).toBe("42501");
   });
 
-  // A04: update a project to move it to another workspace -> 0 rows affected (WITH CHECK)
+  // A04: update a project to move it to another workspace -> permission denied (WITH CHECK)
   it("A04: update a project to move it to another workspace is refused by WITH CHECK", async () => {
     const { data, error } = await nadiaClient
       .from("projects")
@@ -268,16 +268,16 @@ describe("RLS Attack Suite (TechSpec §12.1 / Tracker §4)", () => {
     expect(data).toEqual([]);
   });
 
-  // A17: update workspaces.seat_limit directly -> 0 rows affected
+  // A17: update workspaces.seat_limit directly -> permission denied
   it("A17: updating workspace limits directly by member is refused", async () => {
-    const { data, error } = await rafiClient
+    const { error } = await rafiClient
       .from("workspaces")
       .update({ seat_limit: 999 })
       .eq("id", acmeId)
       .select();
 
-    expect(error).toBeNull();
-    expect(data).toEqual([]);
+    // Column-level UPDATE is revoked, so Postgres rejects this outright (permission denied)
+    expect(error?.code).toBe("42501");
   });
 
   // A18: update subscriptions.status directly -> no policy -> refused
