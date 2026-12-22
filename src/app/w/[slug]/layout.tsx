@@ -20,6 +20,9 @@ export default async function TenantLayout(props: {
   // 1. Resolve & validate tenant context (Throws 404 for non-members)
   const { user, workspace, role } = await requireTenant(slug);
 
+  // The lab page 404s outside local development, so only link to it there
+  const showLab = process.env.ENABLE_ISOLATION_LAB === "true" && process.env.NODE_ENV !== "production";
+
   // 2. Fetch all other memberships for the rail switcher
   const supabase = await createClient();
   const { data: userMemberships } = await supabase
@@ -147,26 +150,26 @@ export default async function TenantLayout(props: {
               >
                 <Link
                   href={`/w/${slug}`}
-                  className="py-3 text-[#414B54] hover:text-[#15181B] hover:border-b-2 hover:border-[#15181B] transition-colors whitespace-nowrap"
+                  className="py-3 border-b-2 border-transparent text-[#414B54] hover:text-[#15181B] hover:border-[#15181B] transition-colors whitespace-nowrap"
                 >
                   Overview
                 </Link>
                 <Link
                   href={`/w/${slug}/projects`}
-                  className="py-3 text-[#414B54] hover:text-[#15181B] hover:border-b-2 hover:border-[#15181B] transition-colors whitespace-nowrap"
+                  className="py-3 border-b-2 border-transparent text-[#414B54] hover:text-[#15181B] hover:border-[#15181B] transition-colors whitespace-nowrap"
                 >
                   Projects
                 </Link>
                 <Link
                   href={`/w/${slug}/members`}
-                  className="py-3 text-[#414B54] hover:text-[#15181B] hover:border-b-2 hover:border-[#15181B] transition-colors whitespace-nowrap"
+                  className="py-3 border-b-2 border-transparent text-[#414B54] hover:text-[#15181B] hover:border-[#15181B] transition-colors whitespace-nowrap"
                 >
                   People
                 </Link>
                 {canViewBilling && (
                   <Link
                     href={`/w/${slug}/billing`}
-                    className="py-3 text-[#414B54] hover:text-[#15181B] hover:border-b-2 hover:border-[#15181B] transition-colors whitespace-nowrap"
+                    className="py-3 border-b-2 border-transparent text-[#414B54] hover:text-[#15181B] hover:border-[#15181B] transition-colors whitespace-nowrap"
                   >
                     Billing
                   </Link>
@@ -174,7 +177,7 @@ export default async function TenantLayout(props: {
                 {canViewAudit && (
                   <Link
                     href={`/w/${slug}/audit`}
-                    className="py-3 text-[#414B54] hover:text-[#15181B] hover:border-b-2 hover:border-[#15181B] transition-colors whitespace-nowrap"
+                    className="py-3 border-b-2 border-transparent text-[#414B54] hover:text-[#15181B] hover:border-[#15181B] transition-colors whitespace-nowrap"
                   >
                     Audit
                   </Link>
@@ -182,18 +185,20 @@ export default async function TenantLayout(props: {
                 {canUpdateWorkspace && (
                   <Link
                     href={`/w/${slug}/settings`}
-                    className="py-3 text-[#414B54] hover:text-[#15181B] hover:border-b-2 hover:border-[#15181B] transition-colors whitespace-nowrap"
+                    className="py-3 border-b-2 border-transparent text-[#414B54] hover:text-[#15181B] hover:border-[#15181B] transition-colors whitespace-nowrap"
                   >
                     Settings
                   </Link>
                 )}
-                <Link
-                  href={`/w/${slug}/lab`}
-                  className="py-3 text-[#8A5A00] hover:text-[#15181B] hover:border-b-2 hover:border-[#8A5A00] transition-colors flex items-center space-x-1 whitespace-nowrap"
-                >
-                  <ShieldAlert className="w-3.5 h-3.5" />
-                  <span>Isolation Lab</span>
-                </Link>
+                {showLab && (
+                  <Link
+                    href={`/w/${slug}/lab`}
+                    className="py-3 border-b-2 border-transparent text-[#8A5A00] hover:text-[#15181B] hover:border-[#8A5A00] transition-colors flex items-center space-x-1 whitespace-nowrap"
+                  >
+                    <ShieldAlert className="w-3.5 h-3.5" />
+                    <span>Isolation Lab</span>
+                  </Link>
+                )}
               </nav>
             </div>
           </header>
